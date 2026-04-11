@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "html": "marp slide/index.md --theme theme/slide.css --html --allow-local-files",
-    "preview": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --preview",
-    "pptx": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --pptx",
-    "pdf": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --pdf"
+    "html": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --engine ./engine.js",
+    "preview": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --preview --engine ./engine.js",
+    "pptx": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --pptx --engine ./engine.js",
+    "pdf": "marp slide/index.md --theme theme/slide.css --html --allow-local-files --pdf --engine ./engine.js"
   },
   "devDependencies": {
-    "@marp-team/marp-cli": "^4.1.1"
+    "@marp-team/marp-cli": "^4.1.1",
+    "@marp-team/marp-core": "^4.3.0",
+    "markdown-it-mermaid": "^0.2.5"
   }
 }

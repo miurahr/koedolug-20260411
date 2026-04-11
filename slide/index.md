@@ -4,29 +4,99 @@ marp: true
 paginate: true
 ---
 
-![bg right:40% 80%](images/Logo_weeklyOSM.svg)
-
-# **Hello World**
+# **mbsync+notmuchで 爆速メール検索**
 
 ---
 
-# How to write slides
+# 課題
 
-Split pages by horizontal ruler (`---`). It's very simple! :satisfied:
-
-? Foot notes
+- メインのメールにProton Mailを利用している
+  - スイスの非営利事業で完全E2E暗号化されることをギャランティー
+  - ログも保存しない
+- 検索が遅い
+  - サーバ側では検索できないため
+  - Webメールサービスのため、ブラウザ実行になる
+- Proton Bridge SyncでIMAPとブリッジ可能
 
 ---
 
-# A New Slide!
+# Proton Mailの仕組み
 
-<div class="mermaid">
-graph TD;
-    A-->B;
-    A-->C;
-</div>
+```mermaid
+graph LR
+    subgraph "User PC"
+        M[Mail Client]
+        B[Proton Bridge]
+        M --- B
+    end
+    subgraph "Network"
+        E2E["End-to-End Encrypted Tunnel"]
+    end
+    subgraph "Proton Server"
+        S[Proton Mail Server]
+    end
+    B --- E2E
+    E2E --- S
 
-<!-- Add this anywhere in your Markdown file -->
+    style E2E stroke-dasharray: 5 5
+    note1[Server cannot read contents] -.-> S
+```
+
+---
+
+# mbsync
+
+- IMAPサーバからメールを取得してローカルにmaildir形式で同期してくれるCLI
+- Debian package 名称は isync
+- 設定ファイルにログイン情報やターゲットとなるフォルダを指定する
+
+---
+
+# notmuch
+
+- メール検索を高速化するCLI tool
+- 大量のメールでも、高速に検索できるので、多くないよという意味
+- メールのインデックスをローカルに保存する
+- `notmuch new` でインデックス作成
+- `notmuch search`で検索実施
+
+---
+
+# Thunderbirdと連携することも
+
+- Thunderbirdのローカルファイルはmbox形式（デフォルト）とmaildir形式を選択できる
+- maildir形式を選択して、アカウントを設定
+- notmuchの設定で、`.thunderbird/xyz4hogehoge.default/ImapMail/localhost/` を指定する　
+
+---
+
+# notmuch設定ノウハウ
+
+- `$HOME/.notmuch-config`
+- `[user]`セクションに`other_email`で複数メールアドレスを指定可能
+- `[new]`セクションに`ignore=`で、`Archive/**`や`Trash/**`を無視する
+
+---
+
+# mbsyncとnotmuchの流れ
+
+```mermaid
+graph LR
+    S[IMAP Server]
+    subgraph "Local PC"
+        M[mbsync]
+        D[(Maildir)]
+        N[notmuch]
+        I[(Index)]
+    end
+    S -->|Download| M
+    M -->|Sync| D
+    D -->|notmuch new| N
+    N -->|Update| I
+```
+
+---
+
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
   mermaid.initialize({ startOnLoad: true });
