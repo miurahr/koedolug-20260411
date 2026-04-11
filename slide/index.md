@@ -2,9 +2,10 @@
 theme: uncover
 marp: true
 paginate: true
+backgroundImage: url('images/koedolug-logo.png')
 ---
 
-# **mbsync+notmuchで 爆速メール検索**
+# **爆速メール検索**
 
 ---
 
@@ -62,22 +63,6 @@ graph LR
 
 ---
 
-# Thunderbirdと連携することも
-
-- Thunderbirdのローカルファイルはmbox形式（デフォルト）とmaildir形式を選択できる
-- maildir形式を選択して、アカウントを設定
-- notmuchの設定で、`.thunderbird/xyz4hogehoge.default/ImapMail/localhost/` を指定する　
-
----
-
-# notmuch設定ノウハウ
-
-- `$HOME/.notmuch-config`
-- `[user]`セクションに`other_email`で複数メールアドレスを指定可能
-- `[new]`セクションに`ignore=`で、`Archive/**`や`Trash/**`を無視する
-
----
-
 # mbsyncとnotmuchの流れ
 
 ```mermaid
@@ -94,6 +79,22 @@ graph LR
     D -->|notmuch new| N
     N -->|Update| I
 ```
+
+---
+
+# Thunderbirdと連携
+
+- Thunderbirdのローカルファイルはmbox形式（デフォルト）とmaildir形式を選択できる
+- maildir形式を選択して、アカウントを設定
+- notmuchの設定で、`.thunderbird/xyz4hogehoge.default/ImapMail/localhost/` を指定する　
+
+---
+
+# notmuch設定ノウハウ
+
+- `$HOME/.notmuch-config`
+- `[user]`セクションに`other_email`で複数メールアドレスを指定可能
+- `[new]`セクションに`ignore=`で、`Archive/**`や`Trash/**`を無視する
 
 ---
 
